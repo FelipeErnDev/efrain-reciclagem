@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // A Hostinger bloqueia a conexão local que o Turbopack usa para montar o CSS
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   images: {
     remotePatterns: [
       {
